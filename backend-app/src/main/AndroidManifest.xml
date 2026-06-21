@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      Custom permission gating access to the article service.
+
+      protectionLevel="signature" means it is only granted to other apps
+      signed with the same certificate as this APK; users cannot grant it
+      and a malicious app cannot request it from a dialog. This is the
+      primary cross-app security boundary for the IPC surface.
+    -->
+    <permission
+        android:name="com.example.news.permission.READ_ARTICLES"
+        android:label="@string/permission_read_articles_label"
+        android:description="@string/permission_read_articles_description"
+        android:protectionLevel="signature" />
+
+    <application
+        android:name=".NewsBackendApplication"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MyApplication"
+        tools:targetApi="31">
+
+        <!--
+          Launchable status screen so the backend APK is independently
+          installable AND launchable as required by the brief. It is the
+          only exported activity.
+        -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          Bound service that exposes IArticleService.
+
+          - exported=true: callers in other processes need to bind.
+          - permission: defense-in-depth at the manifest layer; only apps
+            holding READ_ARTICLES (signature-only) can bind.
+          - intent-filter action: callers build an explicit intent setting
+            this action AND the explicit ComponentName, so binds cannot be
+            silently routed to a different service.
+        -->
+        <service
+            android:name=".ipc.ArticleService"
+            android:exported="true"
+            android:permission="com.example.news.permission.READ_ARTICLES">
+            <intent-filter>
+                <action android:name="com.example.news.ipc.action.BIND_ARTICLE_SERVICE" />
+            </intent-filter>
+        </service>
+    </application>
+
+</manifest>

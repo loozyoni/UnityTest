@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">News</string>
+
+    <string name="title_news_list">News</string>
+
+    <string name="action_open_filters">Open filters</string>
+    <string name="action_close_filters">Close filters</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_retry">Retry</string>
+
+    <string name="filter_panel_title">Filters</string>
+    <string name="filter_title_query_label">Title contains</string>
+    <string name="filter_ratings_label">Ratings</string>
+
+    <string name="status_loading">Loading…</string>
+    <string name="status_empty">No articles match your filters.</string>
+    <string name="status_count">Showing %1$d of %2$d articles</string>
+
+    <string name="error_permission_denied">News Backend rejected this app. Both apps must be signed with the same certificate.</string>
+    <string name="error_data_unavailable">News Backend could not load its dataset.</string>
+    <string name="error_service_unavailable">News Backend is not installed or could not be reached.</string>
+    <string name="error_generic">Something went wrong.</string>
+</resources>

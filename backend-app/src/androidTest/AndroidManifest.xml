@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      The instrumentation APK runs in the same UID as the app under test
+      and must hold READ_ARTICLES (signature-only) to exercise the
+      protected service end-to-end.
+    -->
+    <uses-permission android:name="com.example.news.permission.READ_ARTICLES" />
+
+</manifest>

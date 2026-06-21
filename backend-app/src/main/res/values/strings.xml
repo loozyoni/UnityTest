@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">News Backend</string>
+
+    <string name="permission_read_articles_label">Read News Articles</string>
+    <string name="permission_read_articles_description">Allows other applications signed with the same certificate to read filtered news articles from the News Backend app.</string>
+
+    <string name="status_title">News Backend</string>
+    <string name="status_loading">Loading dataset…</string>
+    <string name="status_ready">Backend running. %1$d articles loaded.</string>
+    <string name="status_failed">Backend running, but the dataset failed to load.</string>
+    <string name="status_subtitle">This app provides news data over IPC to other apps signed with the same key.</string>
+</resources>
