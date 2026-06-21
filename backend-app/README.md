@@ -63,6 +63,13 @@ thread.
 | `ipc`    | `com.example.news.backend.ipc`           | `ArticleService` (the bound `Service`), `CallerVerifier` for caller identity logging.     |
 | `ui`     | `com.example.news.backend.ui`            | A minimal launcher activity so the APK is independently launchable per the brief.        |
 
+## Launcher UI (XML)
+
+The status screen uses XML + AppCompat (`activity_main.xml`), not Compose.
+`:ui-app` owns the product UI; here we only need a launchable smoke test.
+That keeps this module free of the Compose toolchain and shows we can work
+with classic View layouts when they are enough.
+
 ## Security model
 
 1. **Signature-level permission.** The backend declares

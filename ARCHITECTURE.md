@@ -182,10 +182,11 @@ maps to `FilterCriteria` for the wire.
 
 ## 8. Jetpack Compose + Material 3 (not XML Views)
 
-**Context.** Single screen: list + filter bottom sheet. No navigation
-graph, no detail screen.
+**Context.** Single screen in `:ui-app`: list + filter bottom sheet.
+`:backend-app` uses a minimal XML status screen instead — see
+[`backend-app/README.md`](backend-app/README.md#launcher-ui-xml).
 
-**Decision.** Compose for all UI; Material 3 components (`TopAppBar`,
+**Decision.** Compose + Material 3 in `:ui-app` (`TopAppBar`,
 `ModalBottomSheet`, `FilterChip`, `LazyColumn`).
 
 **Alternatives considered.**
@@ -299,7 +300,7 @@ extend `FilterCriteria`, add new AIDL methods, or add UI routes in
 | Inter-app communication | AIDL bound Service | Typed RPC with rich Parcelables; filter logic stays server-side |
 | Security | Signature permission | Only same-signed UI can bind |
 | Contract | `:ipc-contract` | Shared types without UI → backend compile dependency |
-| UI toolkit | Compose + Material 3 | Single screen, less boilerplate than Views |
+| UI toolkit | Compose + Material 3 (`:ui-app`); XML status screen (`:backend-app`) | Compose for real UI; Views for a one-screen smoke test |
 | Images | Coil | Native Compose support, simple placeholder story |
 | DI | Hilt + KSP | Multibinding, ViewModels, test fakes |
 | Data | Bundled JSON | Exercise requirement |
